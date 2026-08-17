@@ -1,0 +1,43 @@
+chainbreaker:
+  cache:
+    enabled: true
+    ttl: 3600
+    db_path: "~/.chainbreaker/cache.db"
+
+  rate_limit:
+    npm: 60
+    pypi: 30 
+
+  scan:
+    max_depth: 5
+    timeout: 30
+    workers: 10
+
+  severity_threshold: "low"
+
+  analyzers:
+    typosquat:
+      enabled: true
+      similarity_threshold: 0.8
+    malicious:
+      enabled: true
+      deep_scan: false
+    maintainer:
+      enabled: true
+      min_account_age_days: 30
+    version:
+      enabled: true
+    dependency:
+      enabled: true
+      check_licenses: true
+    license:
+      enabled: true
+      viral_licenses:
+        - "GPL-2.0"
+        - "GPL-3.0"
+        - "AGPL-3.0"
+        - "SSPL-1.0"
+
+  output:
+    format: "rich"
+    file: null
